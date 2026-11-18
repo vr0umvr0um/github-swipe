@@ -1,4 +1,4 @@
-# Personne B : modèle (Step 2)
+# Personne B : Vanessa, modèle (Step 2)
 
 ## Ta mission
 
@@ -38,7 +38,7 @@ Tu construis le moteur de recommandation et son évaluation : embeddings Sentenc
 Colle ce texte au début d'une session (Cursor, Copilot Chat ou un autre assistant IA), depuis la racine du dépôt.
 
 ```text
-Tu m'aides sur un projet de M2 IA (module Big Data / MLOps) réalisé à trois : « GitHub Swipe », un recommandeur de dépôts GitHub présenté comme une application de swipe. Je suis la personne B, responsable du modèle (Step 2 des consignes : valoriser les données par l'IA, déployer et évaluer un modèle ML).
+Tu m'aides sur un projet de M2 IA (module Big Data / MLOps) réalisé à trois : « GitHub Swipe », un recommandeur de dépôts GitHub présenté comme une application de swipe. Je suis Vanessa, personne B, responsable du modèle (Step 2 des consignes : valoriser les données par l'IA, déployer et évaluer un modèle ML).
 
 Avant toute chose, lis README.md puis docs/contrats.md. Le contrat d'interface est la référence : la signature de Recommender, update_profile, les tables repo_embedding/user_profile/seen et les noms MLflow sont utilisés par les deux autres personnes. Tu ne les modifies jamais sans me le signaler explicitement.
 

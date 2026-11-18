@@ -230,7 +230,7 @@ Un réentraînement produit un **challenger**, jamais un remplacement direct. Pr
 
 Chaque personne porte un bloc de bout en bout et en est le référent, mais tout le monde doit pouvoir expliquer l'ensemble de la pipeline à la soutenance (elle sert à « valider la compréhension des différentes étapes »). Les commits doivent montrer la participation de chacun au fil de l'eau ; on travaille par branches et pull requests relues par une autre personne.
 
-| | Personne A : données | Personne B : modèle | Personne C : MLOps et produit |
+| | A : Bastien, données | B : Vanessa, modèle | C : Samuel, MLOps et produit |
 | --- | --- | --- | --- |
 | Step | 1 (ingestion, stockage) | 2 (valorisation IA) | 3 (évaluation continue, déploiement) |
 | Blocs | Extracteur batch, producteur d'événements, Kafka, Spark Streaming, MinIO, dbt Bronze/Silver/Gold, tests de qualité | Embeddings, profil streaming, candidats, ranker, baselines, évaluation hors ligne, MLflow et registre | API FastAPI, application Streamlit, dashboards Metabase, monitoring et drift, DAG de réentraînement, A/B, Docker Compose, Azure |

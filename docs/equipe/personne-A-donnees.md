@@ -1,4 +1,4 @@
-# Personne A : données (Step 1)
+# Personne A : Bastien, données (Step 1)
 
 ## Ta mission
 
@@ -40,7 +40,7 @@ Tu construis la pipeline d'ingestion et de stockage : collecte batch de l'API Gi
 Colle ce texte au début d'une session (Cursor, Copilot Chat ou un autre assistant IA), depuis la racine du dépôt.
 
 ```text
-Tu m'aides sur un projet de M2 IA (module Big Data / MLOps) réalisé à trois : « GitHub Swipe », un recommandeur de dépôts GitHub présenté comme une application de swipe. Je suis la personne A, responsable des données (Step 1 des consignes : ingestion temps réel, stockage, transformation).
+Tu m'aides sur un projet de M2 IA (module Big Data / MLOps) réalisé à trois : « GitHub Swipe », un recommandeur de dépôts GitHub présenté comme une application de swipe. Je suis Bastien, personne A, responsable des données (Step 1 des consignes : ingestion temps réel, stockage, transformation).
 
 Avant toute chose, lis README.md puis docs/contrats.md. Le contrat d'interface est la référence : tu ne modifies jamais un schéma, un topic, un nom de table ou une variable d'environnement qui y figure sans me le signaler explicitement, car deux autres personnes en dépendent.
 

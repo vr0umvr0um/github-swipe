@@ -8,9 +8,9 @@ Conventions communes : horodatages en ISO 8601 UTC (`2026-11-18T14:03:00Z`), ide
 
 | Élément | Propriétaire | Consommateurs |
 | --- | --- | --- |
-| Zone raw MinIO, tables Bronze/Silver/Gold, topic `github.events` | A | B, C |
-| Tables pgvector `repo_embedding` et `user_profile`, paquet `ml`, modèle MLflow | B | C |
-| API FastAPI, topics `swipes` et `recommendations.served`, application, dashboards, monitoring | C | A (persistance), B (feedback) |
+| Zone raw MinIO, tables Bronze/Silver/Gold, topic `github.events` | A (Bastien) | B, C |
+| Tables pgvector `repo_embedding` et `user_profile`, paquet `ml`, modèle MLflow | B (Vanessa) | C |
+| API FastAPI, topics `swipes` et `recommendations.served`, application, dashboards, monitoring | C (Samuel) | A (persistance), B (feedback) |
 | `docker-compose.yml`, `.env.example`, DAG Airflow | partagés | tous |
 
 ## Variables d'environnement (`.env.example`)

@@ -1,4 +1,4 @@
-# Personne C : MLOps et produit (Step 3)
+# Personne C : Samuel, MLOps et produit (Step 3)
 
 ## Ta mission
 
@@ -41,7 +41,7 @@ Tu rends le système utilisable, observable et déployable : API FastAPI de reco
 Colle ce texte au début d'une session (Cursor, Copilot Chat ou un autre assistant IA), depuis la racine du dépôt.
 
 ```text
-Tu m'aides sur un projet de M2 IA (module Big Data / MLOps) réalisé à trois : « GitHub Swipe », un recommandeur de dépôts GitHub présenté comme une application de swipe. Je suis la personne C, responsable du MLOps et du produit (Step 3 des consignes : évaluation et monitoring des modèles, réentraînement continu, intégration de la pipeline, containerisation), et de l'intégration de l'ensemble.
+Tu m'aides sur un projet de M2 IA (module Big Data / MLOps) réalisé à trois : « GitHub Swipe », un recommandeur de dépôts GitHub présenté comme une application de swipe. Je suis Samuel, personne C, responsable du MLOps et du produit (Step 3 des consignes : évaluation et monitoring des modèles, réentraînement continu, intégration de la pipeline, containerisation), et de l'intégration de l'ensemble.
 
 Avant toute chose, lis README.md puis docs/contrats.md. Le contrat d'interface est la référence : routes de l'API, topics Kafka swipes et recommendations.served, règle d'affectation A/B, noms des métriques, ports et variables d'environnement. Tu ne les modifies jamais sans me le signaler explicitement, car deux autres personnes en dépendent.
 
