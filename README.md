@@ -124,7 +124,7 @@ Le volume de swipes réels restera faible (équipe, camarades, jury). C'est pour
 ## Structure du dépôt
 
 ```text
-big_data/
+github-swipe/
   README.md
   .env.example
   docker-compose.yml
