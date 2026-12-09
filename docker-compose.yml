@@ -1,0 +1,79 @@
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.7-pg17-bookworm
+    environment:
+      POSTGRES_USER: github_swipe
+      POSTGRES_DB: github_swipe
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - '127.0.0.1:5433:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./deployment/init-pgvector.sql:/docker-entrypoint-initdb.d/10-pgvector.sql:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          PGPASSWORD="$$POSTGRES_PASSWORD" psql -h 127.0.0.1
+          -U "$$POSTGRES_USER" -d "$$POSTGRES_DB" -Atqc
+          "SELECT 1 FROM pg_extension WHERE extname = 'vector'" | grep -qx 1
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  kafka:
+    image: apache/kafka:3.9.1
+    ports:
+      - '127.0.0.1:9092:19092'
+    environment:
+      CLUSTER_ID: '4L6g3nShT-eMCtK--X86sw'
+      KAFKA_NODE_ID: '1'
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: INTERNAL://:9092,HOST://:19092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,HOST://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,HOST:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: 'false'
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: '1'
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: '1'
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: '1'
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+      - ./deployment/kafka-topics.sh:/opt/kafka-topics.sh:ro
+    post_start:
+      - command: ['/bin/sh', '/opt/kafka-topics.sh', 'create']
+    healthcheck:
+      test: ['CMD', '/bin/sh', '/opt/kafka-topics.sh', 'check']
+      interval: 15s
+      timeout: 15s
+      retries: 5
+      start_period: 60s
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.5.1
+    command:
+      - mlflow
+      - server
+      - --host=0.0.0.0
+      - --allowed-hosts=localhost:5000,127.0.0.1:5000,mlflow:5000
+      - --backend-store-uri=sqlite:////mlflow-data/registry.db
+      - --artifacts-destination=/mlflow-data/artifacts
+    ports:
+      - '127.0.0.1:5000:5000'
+    volumes:
+      - mlflow-data:/mlflow-data
+    healthcheck:
+      test: ['CMD', 'python', '-c', "from urllib.request import urlopen; urlopen('http://127.0.0.1:5000/health', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  postgres-data:
+  kafka-data:
+  mlflow-data:

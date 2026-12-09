@@ -2,6 +2,22 @@
 
 Projet Big Data / MLOps (M2 IA, AAG communes Big Data et ML Ops) : un recommandeur de dépôts GitHub open source présenté comme une application de swipe. L'utilisateur voit une carte par dépôt (description, langage, topics, étoiles, extrait du README), swipe à droite s'il est intéressé, à gauche sinon, et le moteur apprend ses préférences au fil des swipes.
 
+## Démarrage du socle local
+
+Avec Docker en mode conteneurs Linux et Compose 2.30 ou supérieur, copie `.env.example` en `.env` (`Copy-Item .env.example .env` sous PowerShell). Renseigne `POSTGRES_PASSWORD` et reporte le même mot de passe, encodé pour une URL si nécessaire, dans `SERVING_DB_URL` selon le modèle indiqué. Les variables de MinIO, Trino et GitHub sont réservées aux étapes d'intégration correspondantes.
+
+```sh
+docker compose config
+docker compose up -d --wait --wait-timeout 180
+docker compose ps
+docker compose exec -T kafka /bin/sh /opt/kafka-topics.sh check
+curl -fsS http://127.0.0.1:5000/health
+```
+
+Sous PowerShell, utilise `curl.exe` pour la dernière commande. Les trois services doivent être `healthy`, le contrôle Kafka doit sortir avec le code 0 et MLflow doit répondre `OK`. Depuis l'hôte, utilise `localhost:9092` pour Kafka, `localhost:5433` pour PostgreSQL et `http://localhost:5000` pour MLflow. Les conteneurs utilisent les adresses internes de `.env.example`.
+
+`docker compose down` arrête le socle en conservant les volumes PostgreSQL, Kafka et MLflow.
+
 Le sujet correspond à l'exemple « recommandation de dépôts » des consignes, et mobilise directement les cours du module : algorithmes de recommandation et recherche sémantique (N. Dugué), Kafka et Spark (G. Gottis), Azure (A. Yartseva). L'architecture en trois couches (extraction, entrepôt, orchestration) est reprise d'ADWH et adaptée au sujet ; aucun extracteur métier, secret ni donnée d'ADWH n'est réutilisé.
 
 ## Correspondance avec les attentes des enseignants
