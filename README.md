@@ -10,7 +10,7 @@ Avec Docker en mode conteneurs Linux et Compose 2.30 ou supérieur, copie `.env.
 docker compose config
 docker compose up -d --wait --wait-timeout 180
 docker compose ps
-docker compose exec -T kafka /bin/sh /opt/kafka-topics.sh check
+docker compose exec -T kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --list
 curl -fsS http://127.0.0.1:5000/health
 ```
 
